@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Licence key and full documentation
+    url: https://licensehub.smithsoft.co.za/register
+    about: Register at LicenseHub for your key and the full documentation.
+  - name: Private questions, licences and security reports
+    url: https://trinepdf.smithsoft.co.za/
+    about: Use the support address on the website. Please don't report a security problem in a public issue.
