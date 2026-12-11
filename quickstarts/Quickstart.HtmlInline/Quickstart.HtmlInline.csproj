@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- In your own project: dotnet add package TrinePDF.Html.Inline -->
+  <ItemGroup>
+    <PackageReference Include="TrinePDF.Html.Inline" Version="$(TrinePdfVersion)" />
+  </ItemGroup>
+
+</Project>

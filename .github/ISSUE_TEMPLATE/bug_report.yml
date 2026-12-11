@@ -4,35 +4,62 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Please don't include licence keys, customer documents or personal data.
+      value: |
+        This issue is public. Please don't include licence keys, customer documents or personal data.
+        For a security problem, don't open an issue: see SECURITY.md.
   - type: input
     id: version
     attributes:
       label: TrinePDF version
-      description: The package version, and which packages you use (TrinePDF, TrinePDF.Html, TrinePDF.Html.Inline, TrinePDF.Markdown).
+      description: The version of each package you use (TrinePDF, TrinePDF.Html, TrinePDF.Html.Inline, TrinePDF.Markdown).
+      placeholder: TrinePDF 1.0.0, TrinePDF.Html.Inline 1.0.0
     validations:
       required: true
   - type: input
     id: environment
     attributes:
       label: .NET version and operating system
+      placeholder: .NET 10.0.1, Ubuntu 24.04 in Docker
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence in use
+      description: Only the kind. Never paste the key itself.
+      options:
+        - No key (unlicensed notice on the output)
+        - Community licence
+        - Commercial licence
+        - Trial
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happens
+      options:
+        - In my own code
+        - In a sample from this repository
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
       label: What happened, and what did you expect?
+      description: If the PDF looks wrong, say in which viewer.
     validations:
       required: true
   - type: textarea
     id: code
     attributes:
       label: The smallest code that shows it
+      description: Code we can paste and run. Use made-up data.
       render: csharp
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Error text or the PDF
-      description: Paste the exception and stack trace, or attach the PDF if you can share it.
+      label: Error text or files
+      description: Paste the exception and stack trace, or attach the PDF, font or image if you may share it.

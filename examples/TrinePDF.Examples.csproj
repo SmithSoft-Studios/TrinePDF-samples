@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>TrinePDF.Examples</RootNamespace>
+  </PropertyGroup>
+
+  <!-- In your own project: dotnet add package TrinePDF -->
+  <ItemGroup>
+    <PackageReference Include="TrinePDF" Version="$(TrinePdfVersion)" />
+  </ItemGroup>
+
+</Project>

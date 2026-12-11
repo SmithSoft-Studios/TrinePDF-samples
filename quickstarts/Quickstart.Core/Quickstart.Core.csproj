@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- In your own project: dotnet add package TrinePDF -->
+  <ItemGroup>
+    <PackageReference Include="TrinePDF" Version="$(TrinePdfVersion)" />
+  </ItemGroup>
+
+</Project>
