@@ -4,9 +4,12 @@
     <RootNamespace>TrinePDF.Examples</RootNamespace>
   </PropertyGroup>
 
-  <!-- In your own project: dotnet add package TrinePDF -->
+  <!-- In your own project: dotnet add package TrinePDF, and the companion packages you need. -->
   <ItemGroup>
     <PackageReference Include="TrinePDF" Version="$(TrinePdfVersion)" />
+    <PackageReference Include="TrinePDF.Html.Inline" Version="$(TrinePdfVersion)" />
+    <PackageReference Include="TrinePDF.Markdown" Version="$(TrinePdfVersion)" />
+    <PackageReference Include="TrinePDF.Html" Version="$(TrinePdfVersion)" />
   </ItemGroup>
 
 </Project>

@@ -63,13 +63,27 @@ dotnet run --project examples -- table
 | `headers-footers` | [HeadersAndFooters.cs](examples/HeadersAndFooters.cs) | A header and a footer on every page, with page numbers |
 | `barcodes` | [BarcodeGeneration.cs](examples/BarcodeGeneration.cs) | 1D and 2D barcodes |
 | `charts` | [ChartingExample.cs](examples/ChartingExample.cs) | Bar, line and pie charts |
-| `encrypted` | [EncryptedPdf.cs](examples/EncryptedPdf.cs) | Passwords and permissions |
 | `forms` | [InteractiveForms.cs](examples/InteractiveForms.cs) | Fillable form fields |
+| `html-inline` | [InlineHtml.cs](examples/InlineHtml.cs) | HTML drawn onto a page, without a browser |
+| `markdown` | [MarkdownToPdfExample.cs](examples/MarkdownToPdfExample.cs) | Markdown to PDF |
+| `html-to-pdf` | [HtmlToPdf.cs](examples/HtmlToPdf.cs) | Full HTML and CSS to PDF through headless Chromium |
+| `html-invoice` | [HtmlCalculatedInvoice.cs](examples/HtmlCalculatedInvoice.cs) | An HTML form turned into a fillable PDF invoice that adds itself up |
+| `text-extraction` | [TextExtractionExample.cs](examples/TextExtractionExample.cs) | Read text back out of a PDF, with positions |
+| `region-text` | [RegionTextExample.cs](examples/RegionTextExample.cs) | Read the text inside a chosen rectangle of a page |
+| `page-to-image` | [PageToImageExample.cs](examples/PageToImageExample.cs) | Draw a page as a PNG or JPEG |
 | `split-merge` | [SplitMergeExample.cs](examples/SplitMergeExample.cs) | Split a PDF and merge PDFs |
-| `text-extraction` | [TextExtractionExample.cs](examples/TextExtractionExample.cs) | Read text back out of a PDF |
+| `optimize` | [OptimizeExample.cs](examples/OptimizeExample.cs) | Make an existing PDF smaller: three profiles compared |
+| `pdf-formats` | [PdfFormatsExample.cs](examples/PdfFormatsExample.cs) | One document saved as PDF, PDF/A-1b, PDF/A-2b and PDF/A-3b |
 | `pdfa` | [PdfACompliance.cs](examples/PdfACompliance.cs) | PDF/A output |
+| `pdfua` | [PdfUaExample.cs](examples/PdfUaExample.cs) | Tagged, accessible PDF (PDF/UA) |
+| `encrypted` | [EncryptedPdf.cs](examples/EncryptedPdf.cs) | Passwords and permissions |
+| `signature` | [DigitalSignatureExample.cs](examples/DigitalSignatureExample.cs) | A digital signature (experimental) |
 
-Examples that save a PDF write it next to the built program and print the path.
+`all` runs every example except `html-to-pdf` and `html-invoice`: those two use the `TrinePDF.Html` package, which
+downloads Chromium the first time. Name them to run them. `TrinePDF.Html` and `TrinePDF.Markdown` need the HTML and
+Markdown add-on for output without the unlicensed notice.
+
+Examples that save files write them next to the built program and print the path.
 
 ## Your licence key
 
