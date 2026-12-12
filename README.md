@@ -70,6 +70,8 @@ dotnet run --project examples -- table
 | `html-invoice` | [HtmlCalculatedInvoice.cs](examples/HtmlCalculatedInvoice.cs) | An HTML form turned into a fillable PDF invoice that adds itself up |
 | `text-extraction` | [TextExtractionExample.cs](examples/TextExtractionExample.cs) | Read text back out of a PDF, with positions |
 | `region-text` | [RegionTextExample.cs](examples/RegionTextExample.cs) | Read the text inside a chosen rectangle of a page |
+| `call-log` | [CallLogReport.cs](examples/CallLogReport.cs) | A 20-page landscape call log: a table of dates, numbers dialled, durations and extensions |
+| `call-log-numbers` | [CallLogNumberExtraction.cs](examples/CallLogNumberExtraction.cs) | Every phone number read back out of that call log, from each column that holds them, on every page |
 | `page-to-image` | [PageToImageExample.cs](examples/PageToImageExample.cs) | Draw a page as a PNG or JPEG |
 | `split-merge` | [SplitMergeExample.cs](examples/SplitMergeExample.cs) | Split a PDF and merge PDFs |
 | `optimize` | [OptimizeExample.cs](examples/OptimizeExample.cs) | Make an existing PDF smaller: three profiles compared |
