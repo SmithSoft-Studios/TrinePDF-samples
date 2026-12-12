@@ -8,8 +8,9 @@ namespace TrinePDF.Examples;
 
 /// <summary>
 /// A type specimen. Page 1 shows the twelve standard PDF text fonts, which every PDF reader has and which need no
-/// font file. Page 2 shows sizes, letter spacing, horizontal scaling, outline text and colour. Page 3 shows a few
-/// fonts found on this machine, embedded (only the characters used) with
+/// font file. Page 2 shows the other two standard fonts, Symbol and ZapfDingbats, written with ordinary Unicode
+/// text. Page 3 shows sizes, letter spacing, horizontal scaling, outline text and colour. Page 4 shows a few fonts
+/// found on this machine, embedded (only the characters used) with
 /// <see cref="PdfDocument.AddFont(FontRegistryEntry)"/>.
 /// </summary>
 public static class FontSpecimenExample
@@ -28,6 +29,7 @@ public static class FontSpecimenExample
         doc.SetAutoPageBreak(false);
 
         StandardFonts(doc);
+        SymbolFonts(doc);
         SizeAndSpacing(doc);
         int installed = InstalledFonts(doc);
 
@@ -35,7 +37,7 @@ public static class FontSpecimenExample
         doc.Save(outputPath);
         foreach (string warning in doc.FontWarnings)
             Console.WriteLine($"  Font warning: {warning}");
-        Console.WriteLine($"  {installed} installed fonts shown on page 3");
+        Console.WriteLine($"  {installed} installed fonts shown on page 4");
         Console.WriteLine($"  Saved to: {outputPath}");
     }
 
@@ -65,7 +67,69 @@ public static class FontSpecimenExample
         doc.SetFont("Helvetica", FontStyle.Italic, 8.5);
         doc.SetTextColor(Grey);
         doc.SetXY(18, y + 2);
-        doc.Cell(0, 5, "The other two standard fonts, Symbol and ZapfDingbats, hold symbols rather than letters.");
+        doc.Cell(0, 5, "The other two standard fonts, Symbol and ZapfDingbats, hold symbols rather than letters: see page 2.");
+    }
+
+    // Symbol and ZapfDingbats take ordinary Unicode text: TrinePDF writes each character as the font's own code, and
+    // text extraction gives the Unicode characters back. A character the font does not have is listed in
+    // FontWarnings.
+    private static void SymbolFonts(PdfDocument doc)
+    {
+        doc.AddPage();
+        Heading(doc, 16, "Symbol and ZapfDingbats");
+        doc.SetFont("Helvetica", FontStyle.None, 9.5);
+        doc.SetTextColor(Grey);
+        doc.SetXY(18, 27);
+        doc.MultiCell(174, 4.8, "The other two standard fonts hold symbols rather than letters. Like the text fonts they are in every PDF reader and need no font file. Write them with ordinary Unicode characters: Greek letters, maths operators, check marks.");
+
+        double y = 44;
+        y = SymbolSection(doc, y, "Symbol", "Greek and mathematics", 17,
+        [
+            ("UPPER CASE", "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"),
+            ("LOWER CASE", "αβγδεζηθικλμνξοπρστυφχψω"),
+            ("OPERATORS", "± × ÷ ≈ ≠ ≡ ≤ ≥ ∝ ∞ ∂ ∇ √ ∑ ∏ ∫"),
+            ("LOGIC, SETS", "∀ ∃ ∈ ∉ ∩ ∪ ⊂ ⊃ ⊆ ⊇ ∅ ∧ ∨ ¬ ⇒ ⇔"),
+        ]);
+
+        y = SymbolSection(doc, y + 4, "ZapfDingbats", "Dingbats and ornaments", 19,
+        [
+            ("CHECK MARKS", "✓ ✔ ✗ ✘   ❏ ❐ ❑ ❒"),
+            ("STARS", "✦ ✧ ★ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ✱ ✲ ✳ ✴ ✵"),
+            ("ARROWS", "➔ ➘ ➙ ➚ ➛ ➜ ➝ ➞ ➟ ➠ ➡ ➢ ➣ ➤ ➥ ➦"),
+            ("CIRCLED", "① ② ③ ④ ⑤ ❶ ❷ ❸ ❹ ❺ ➀ ➁ ➂ ➊ ➋ ➌"),
+            ("OBJECTS", "✁ ✂ ✃ ✄ ☎ ✆ ✈ ✉ ☛ ☞ ✌ ✍ ✎ ✏ ✐ ✑"),
+            ("ORNAMENTS", "❀ ❁ ❂ ❃ ❄ ❅ ❆ ❇ ❈ ❉ ❊ ❋ ❦ ❧ ♣ ♦ ♥ ♠"),
+        ]);
+
+        // A row of large ornaments in gold, to close the page.
+        doc.SetFont("ZapfDingbats", FontStyle.None, 30);
+        doc.SetTextColor(166, 124, 46);
+        doc.SetXY(18, y + 6);
+        doc.Cell(174, 14, "❦   ✿   ❀   ✾   ❁   ✽   ❧", align: TextAlign.Center);
+    }
+
+    // A section for one symbol font: its name in Helvetica, then labelled rows drawn in the font itself.
+    private static double SymbolSection(PdfDocument doc, double y, string family, string kind, double size,
+        (string Label, string Text)[] rows)
+    {
+        Rule(doc, y);
+        doc.SetFont("Helvetica", FontStyle.None, 24);
+        doc.SetTextColor(Navy);
+        doc.SetXY(18, y + 3);
+        doc.Cell(100, 11, family);
+        Label(doc, 130, y + 6, kind.ToUpperInvariant(), width: 62, align: TextAlign.Right);
+        y += 17;
+
+        foreach (var (label, text) in rows)
+        {
+            Label(doc, 18, y + 2, label);
+            doc.SetFont(family, FontStyle.None, size);
+            doc.SetTextColor(30, 30, 36);
+            doc.SetXY(48, y - 0.5);
+            doc.Cell(0, 8, text);
+            y += 10.5;
+        }
+        return y;
     }
 
     // A family name in its own regular face, then its four styles and its character set.
@@ -193,7 +257,7 @@ public static class FontSpecimenExample
             "DejaVu Serif", "DejaVu Sans", "Liberation Serif", "Noto Serif", "Noto Sans", "Ubuntu", "Cantarell", "DejaVu Sans Mono",
         ];
 
-        var regular = RegularFaces();
+        var fonts = InstalledFontRegistry();
 
         doc.AddPage();
         Heading(doc, 16, "Installed fonts");
@@ -208,7 +272,7 @@ public static class FontSpecimenExample
         {
             if (shown == 11)
                 break;
-            if (!regular.TryGetValue(family, out var entry))
+            if (!fonts.TryLookup(family, FontStyle.None, out var entry) || entry is null)
                 continue;
             try
             {
@@ -243,27 +307,18 @@ public static class FontSpecimenExample
         return shown;
     }
 
-    // The regular face of each installed family. The scanner reports only bold and italic, so a family's light,
-    // semibold and black faces are all listed as plain (FontStyle.None) too; of those, the face with the shortest
-    // file name is nearly always the regular one (segoeui.ttf rather than seguisb.ttf or segoeuil.ttf).
-    private static Dictionary<string, FontRegistryEntry> RegularFaces()
+    // Every font installed on this machine. The registry picks a family's regular face by its weight, so "Segoe UI"
+    // is segoeui.ttf rather than its Semibold or Light face.
+    private static FontRegistry InstalledFontRegistry()
     {
+        var registry = new FontRegistry();
         var scanner = new SystemFontScanner();
-        return SystemFontScanner.GetSystemFontDirectories()
-            .Where(Directory.Exists)
-            .SelectMany(dir => scanner.ScanDirectory(dir, FontSource.System))
-            .Where(e => e.Style == FontStyle.None)
-            .GroupBy(e => e.FamilyName, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.OrderBy(e => Path.GetFileName(e.FilePath).Length)
-                    .ThenBy(e => IsNamedRegular(e) ? 0 : 1).ThenBy(e => e.FaceIndex).First(),
-                StringComparer.OrdinalIgnoreCase);
-    }
-
-    // YuGothR.ttc, Arial-Regular.ttf: names that say "regular" win a tie with YuGothL.ttc or YuGothM.ttc.
-    private static bool IsNamedRegular(FontRegistryEntry entry)
-    {
-        string stem = Path.GetFileNameWithoutExtension(entry.FilePath);
-        return stem.EndsWith("Regular", StringComparison.OrdinalIgnoreCase) || stem.EndsWith('R');
+        foreach (string dir in SystemFontScanner.GetSystemFontDirectories().Where(Directory.Exists))
+        {
+            foreach (var entry in scanner.ScanDirectory(dir, FontSource.System))
+                registry.Register(entry);
+        }
+        return registry;
     }
 
     private static void Heading(PdfDocument doc, double y, string text)
