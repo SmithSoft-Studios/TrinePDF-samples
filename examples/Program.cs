@@ -31,6 +31,11 @@ var examples = new Dictionary<string, Example>(StringComparer.OrdinalIgnoreCase)
     ["pdfua"] = new("Tagged, accessible PDF (PDF/UA)", Sync(PdfUaExample.Run), false),
     ["encrypted"] = new("Passwords and permissions", Sync(EncryptedPdf.Run), false),
     ["signature"] = new("A digital signature (experimental)", Sync(DigitalSignatureExample.Run), false),
+    ["certificate"] = new("A certificate: gradient frame, guilloche rosettes, a seal with text on a circle", Sync(CertificateExample.Run), false),
+    ["generative-art"] = new("Three full-page pieces of seeded generative art", Sync(GenerativeArtExample.Run), false),
+    ["font-specimen"] = new("A type specimen of the 14 standard fonts, sizes, spacing and outline text", Sync(FontSpecimenExample.Run), false),
+    ["multilingual"] = new("Hello, world in many scripts, with fonts found on this machine", Sync(MultilingualExample.Run), false),
+    ["calendar-2027"] = new("A 2027 wall calendar with South African public holidays", Sync(Calendar2027Example.Run), false),
 };
 
 if (args.Length == 0)
