@@ -66,6 +66,9 @@ dotnet run --project examples -- table
 | `forms` | [InteractiveForms.cs](examples/InteractiveForms.cs) | Fillable form fields |
 | `html-inline` | [InlineHtml.cs](examples/InlineHtml.cs) | HTML drawn onto a page, without a browser |
 | `markdown` | [MarkdownToPdfExample.cs](examples/MarkdownToPdfExample.cs) | Markdown to PDF |
+| `markdown-mermaid` | [MarkdownMermaidExample.cs](examples/MarkdownMermaidExample.cs) | Mermaid diagrams written in Markdown: one of each type (flowchart, sequence, class, state, ER, Gantt, pie, journey, git graph, mind map, timeline, quadrant, XY, Sankey, block, C4), then each theme and the hand-drawn look |
+| `markdown-diagrams` | [MarkdownDiagramsExample.cs](examples/MarkdownDiagramsExample.cs) | PlantUML, C4-PlantUML, Graphviz, ditaa, erd and Vega-Lite code blocks in Markdown, drawn as images by a Kroki server, without a browser |
+| `markdown-markmap` | [MarkdownMarkmapExample.cs](examples/MarkdownMarkmapExample.cs) | Markdown printed through your own HTML template: house styling, boxed note, tip and warning callouts, code highlighting, a Markmap mind map and Graphviz drawn in the browser |
 | `html-to-pdf` | [HtmlToPdf.cs](examples/HtmlToPdf.cs) | Full HTML and CSS to PDF through headless Chromium |
 | `html-invoice` | [HtmlCalculatedInvoice.cs](examples/HtmlCalculatedInvoice.cs) | An HTML form turned into a fillable PDF invoice that adds itself up |
 | `text-extraction` | [TextExtractionExample.cs](examples/TextExtractionExample.cs) | Read text back out of a PDF, with positions |
@@ -86,9 +89,18 @@ dotnet run --project examples -- table
 | `multilingual` | [MultilingualExample.cs](examples/MultilingualExample.cs) | Hello, world in 33 languages and 25 scripts: right to left, CJK, and Indic and Southeast Asian scripts shaped left to right, with fonts found on this machine |
 | `calendar-2027` | [Calendar2027Example.cs](examples/Calendar2027Example.cs) | A 2027 wall calendar with week numbers and South African public holidays |
 
-`all` runs every example except `html-to-pdf` and `html-invoice`: those two use the `TrinePDF.Html` package, which
-downloads Chromium the first time. Name them to run them. `TrinePDF.Html` and `TrinePDF.Markdown` need the HTML and
-Markdown add-on for output without the unlicensed notice.
+`all` runs every example except `html-to-pdf`, `html-invoice`, `markdown-mermaid` and `markdown-markmap`: those use
+headless Chromium, which is downloaded the first time. Name them to run them.
+
+Some examples need network access:
+
+- `markdown-mermaid` and `markdown-markmap` load their diagram scripts from a CDN (jsDelivr).
+- `markdown-diagrams` sends each diagram's source to a [Kroki](https://kroki.io) server, which returns the picture.
+  The public server is the default; the source travels in the URL, so for private documents run Kroki yourself
+  (it ships as a Docker image) and set `KROKI_URL`, for example `KROKI_URL=http://localhost:8000`. Without a
+  connection the diagrams are left out and the example prints a warning for each.
+
+`TrinePDF.Html` and `TrinePDF.Markdown` need the HTML and Markdown add-on for output without the unlicensed notice.
 
 Examples that save files write them next to the built program and print the path.
 
