@@ -66,6 +66,8 @@ dotnet run --project examples -- table
 | `forms` | [InteractiveForms.cs](examples/InteractiveForms.cs) | Fillable form fields |
 | `html-inline` | [InlineHtml.cs](examples/InlineHtml.cs) | HTML drawn onto a page, without a browser |
 | `markdown` | [MarkdownToPdfExample.cs](examples/MarkdownToPdfExample.cs) | Markdown to PDF |
+| `markdown-features` | [MarkdownFeaturesExample.cs](examples/MarkdownFeaturesExample.cs) | Every Markdown element (headings, emphasis, lists, task lists, quotes, code, tables, definitions, footnotes, abbreviations, inline HTML) with a chart TrinePDF drew as the picture, in two house styles |
+| `markdown-notes` | [MarkdownNotesExample.cs](examples/MarkdownNotesExample.cs) | Linked notes with `[[wikilinks]]` and `#tags` in one PDF that opens with a clickable knowledge graph, with bookmarks and backlinks |
 | `html-to-pdf` | [HtmlToPdf.cs](examples/HtmlToPdf.cs) | Full HTML and CSS to PDF through headless Chromium |
 | `html-invoice` | [HtmlCalculatedInvoice.cs](examples/HtmlCalculatedInvoice.cs) | An HTML form turned into a fillable PDF invoice that adds itself up |
 | `text-extraction` | [TextExtractionExample.cs](examples/TextExtractionExample.cs) | Read text back out of a PDF, with positions |
