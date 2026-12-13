@@ -82,8 +82,8 @@ dotnet run --project examples -- table
 | `signature` | [DigitalSignatureExample.cs](examples/DigitalSignatureExample.cs) | A digital signature (experimental) |
 | `certificate` | [CertificateExample.cs](examples/CertificateExample.cs) | A certificate: gradient frame, guilloche rosettes, a seal with text set around a circle, a drawn signature |
 | `generative-art` | [GenerativeArtExample.cs](examples/GenerativeArtExample.cs) | Three seeded pieces of generative art: spirograph curves, Truchet tiles, packed spheres |
-| `font-specimen` | [FontSpecimenExample.cs](examples/FontSpecimenExample.cs) | A type specimen: the standard fonts, sizes, letter spacing, scaling, outline text, installed fonts |
-| `multilingual` | [MultilingualExample.cs](examples/MultilingualExample.cs) | Hello, world in twenty languages, with right-to-left text and fonts found on this machine |
+| `font-specimen` | [FontSpecimenExample.cs](examples/FontSpecimenExample.cs) | A type specimen: the standard fonts, Symbol and ZapfDingbats, sizes, letter spacing, scaling, outline text, installed fonts |
+| `multilingual` | [MultilingualExample.cs](examples/MultilingualExample.cs) | Hello, world in 33 languages and 25 scripts: right to left, CJK, and Indic and Southeast Asian scripts shaped left to right, with fonts found on this machine |
 | `calendar-2027` | [Calendar2027Example.cs](examples/Calendar2027Example.cs) | A 2027 wall calendar with week numbers and South African public holidays |
 
 `all` runs every example except `html-to-pdf` and `html-invoice`: those two use the `TrinePDF.Html` package, which

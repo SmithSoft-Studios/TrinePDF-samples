@@ -5,25 +5,22 @@ using TrinePDF.Fonts;
 namespace TrinePDF.Examples;
 
 /// <summary>
-/// "Hello, world" in twenty languages and twelve scripts, using fonts installed on this machine. For each line
-/// the example tries a list of well-known families from Windows, macOS and Linux and keeps the first one that
-/// has a glyph for every character, which it checks with <see cref="PdfDocument.FontWarnings"/> in a scratch
-/// document. Lines with no suitable font are left out and listed. Arabic and Hebrew are written right to left with
-/// <see cref="PdfDocument.SetTextDirection"/>, which shapes them so Arabic letters join.
+/// "Hello, world" in more than thirty languages and twenty scripts, using fonts installed on this machine. Page 1
+/// has alphabets, right-to-left scripts and CJK; page 2 has scripts that are shaped from left to right, where
+/// letters combine into conjuncts, vowel signs move before or around their consonant and marks stack. For each line
+/// the example tries a list of well-known families from Windows, macOS and Linux and keeps the first one that has a
+/// glyph for every character, which it checks with <see cref="PdfDocument.FontWarnings"/> in a scratch document.
+/// Lines with no suitable font are left out and listed. Text in an embedded font is shaped in both directions;
+/// Arabic and Hebrew are written right to left with <see cref="PdfDocument.SetTextDirection"/>.
 /// </summary>
-/// <remarks>
-/// Scripts that need shaping when written left to right, such as Devanagari, Bengali, Tamil and Thai, are not
-/// included: TrinePDF shapes text only in right-to-left mode, so their vowel signs and conjuncts would come out
-/// wrongly.
-/// </remarks>
 public static class MultilingualExample
 {
-    private sealed record Line(string Language, string Script, string Text, bool RightToLeft, string[] Fonts);
+    private sealed record Line(string Language, string Script, string Text, bool RightToLeft, string[] Fonts, bool Shaped = false);
 
     private static readonly string[] Latin = ["Segoe UI", "Arial", "Helvetica Neue", "DejaVu Sans", "Noto Sans", "Liberation Sans"];
 
-    // Some CJK fonts are listed by the scanner under their local name (for example 微软雅黑 for Microsoft YaHei), so
-    // the local names are tried as well as the English ones.
+    private static readonly string[] Indic = ["Nirmala UI", "Noto Sans"];
+    private static readonly string[] SouthEastAsian = ["Leelawadee UI", "Leelawadee"];
 
     private static readonly Line[] Lines =
     [
@@ -49,77 +46,86 @@ public static class MultilingualExample
         new("Hebrew", "Hebrew", "שלום עולם", true,
             ["Segoe UI", "Arial", "Noto Sans Hebrew", "DejaVu Sans", "Arial Hebrew"]),
         new("Chinese", "Han", "你好，世界", false,
-            ["Microsoft YaHei", "Microsoft YaHei UI", "微软雅黑", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC"]),
+            ["Microsoft YaHei", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC"]),
         new("Japanese", "Kana and kanji", "こんにちは、世界", false,
-            ["Yu Gothic", "Yu Gothic UI", "游ゴシック", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP"]),
+            ["Yu Gothic", "Yu Gothic UI", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP"]),
         new("Korean", "Hangul", "안녕하세요, 세계", false,
-            ["Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic"]),
+            ["Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic"]),
         new("Cherokee", "Cherokee", "ᎣᏏᏲ, ᎡᎶᎯ", false,
             ["Gadugi", "Plantagenet Cherokee", "Noto Sans Cherokee"]),
+
+        // Shaped from left to right: conjuncts, reordered vowel signs and stacked marks.
+        new("Hindi", "Devanagari", "नमस्ते दुनिया", false,
+            [.. Indic, "Mangal", "Kohinoor Devanagari", "Noto Sans Devanagari", "Lohit Devanagari"], true),
+        new("Bengali", "Bengali", "হ্যালো বিশ্ব", false,
+            [.. Indic, "Vrinda", "Kohinoor Bangla", "Noto Sans Bengali", "Lohit Bengali"], true),
+        new("Gujarati", "Gujarati", "નમસ્તે દુનિયા", false,
+            [.. Indic, "Shruti", "Kohinoor Gujarati", "Noto Sans Gujarati", "Lohit Gujarati"], true),
+        new("Punjabi", "Gurmukhi", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੁਨੀਆ", false,
+            [.. Indic, "Raavi", "Gurmukhi MN", "Noto Sans Gurmukhi", "Lohit Gurmukhi"], true),
+        new("Tamil", "Tamil", "வணக்கம் உலகம்", false,
+            [.. Indic, "Latha", "Tamil Sangam MN", "Noto Sans Tamil", "Lohit Tamil"], true),
+        new("Telugu", "Telugu", "హలో ప్రపంచం", false,
+            [.. Indic, "Gautami", "Telugu Sangam MN", "Noto Sans Telugu", "Lohit Telugu"], true),
+        new("Kannada", "Kannada", "ನಮಸ್ಕಾರ ಜಗತ್ತು", false,
+            [.. Indic, "Tunga", "Kannada Sangam MN", "Noto Sans Kannada", "Lohit Kannada"], true),
+        new("Malayalam", "Malayalam", "ഹലോ ലോകം", false,
+            [.. Indic, "Kartika", "Malayalam Sangam MN", "Noto Sans Malayalam", "Lohit Malayalam"], true),
+        new("Sinhala", "Sinhala", "ආයුබෝවන් ලෝකය", false,
+            [.. Indic, "Iskoola Pota", "Sinhala Sangam MN", "Noto Sans Sinhala"], true),
+        new("Thai", "Thai", "สวัสดีชาวโลกทั้งหลาย", false,
+            [.. SouthEastAsian, "Tahoma", "Thonburi", "Noto Sans Thai"], true),
+        new("Lao", "Lao", "ສະບາຍດີ ຊາວໂລກ", false,
+            [.. SouthEastAsian, "Lao UI", "Lao Sangam MN", "Noto Sans Lao"], true),
+        new("Khmer", "Khmer", "សួស្តីពិភពលោក", false,
+            [.. SouthEastAsian, "Khmer UI", "Khmer Sangam MN", "Noto Sans Khmer"], true),
+        new("Burmese", "Myanmar", "မင်္ဂလာပါ ကမ္ဘာလောက", false,
+            ["Myanmar Text", "Myanmar Sangam MN", "Noto Sans Myanmar", "Padauk"], true),
     ];
 
     public static void Run()
     {
         Console.WriteLine("=== Hello, World in Many Scripts ===");
 
-        var regular = RegularFaces();
+        var fonts = InstalledFonts();
+
+        // Find a font for every line first, so the title can say how many are shown.
+        var shown = new List<(Line Line, FontRegistryEntry Font)>();
+        var skipped = new List<string>();
+        foreach (var line in Lines)
+        {
+            if (FindFont(fonts, line) is { } font)
+                shown.Add((line, font));
+            else
+                skipped.Add($"{line.Language} ({line.Script})");
+        }
+        int scripts = shown.Select(s => s.Line.Script).Distinct().Count();
 
         using var doc = new PdfDocument(PageOrientation.Portrait, PdfUnit.Millimeters, PageSize.A4);
         doc.Title = "Hello, world in many scripts";
         doc.SetAutoPageBreak(false);
-        doc.AddPage();
-
-        // A coloured band with the title.
-        doc.LinearGradient(0, 0, 210, 34, [new GradientStop(0, 24, 45, 84), new GradientStop(1, 41, 128, 185)], angleDegrees: 0);
-        doc.SetFont("Helvetica", FontStyle.Bold, 26);
-        doc.SetTextColor(255, 255, 255);
-        doc.SetXY(16, 9);
-        doc.Cell(0, 10, "Hello, world");
-        doc.SetFont("Helvetica", FontStyle.None, 10);
-        doc.SetTextColor(210, 225, 245);
-        doc.SetXY(16, 21);
-        doc.Cell(0, 5, "In twenty languages, with fonts found on this machine.");
 
         var used = new Dictionary<string, string>();   // family added to the document -> its file
-        var skipped = new List<string>();
+        Band(doc, "Hello, world", $"In {shown.Count} languages and {scripts} scripts, with fonts found on this machine.");
         double y = 42;
         int row = 0;
-        foreach (var line in Lines)
+        bool shapedPage = false;
+        foreach (var (line, font) in shown)
         {
-            var entry = FindFont(regular, line);
-            if (entry is null)
+            if (line.Shaped && !shapedPage)
             {
-                skipped.Add($"{line.Language} ({line.Script})");
-                continue;
+                shapedPage = true;
+                Band(doc, "Shaped from left to right",
+                    "Letters join into conjuncts, vowel signs move around their consonant and marks stack above and below.");
+                y = 42;
+                row = 0;
             }
-            if (!used.ContainsKey(entry.FamilyName))
+            if (!used.ContainsKey(font.FamilyName))
             {
-                doc.AddFont(entry);
-                used[entry.FamilyName] = Path.GetFileName(entry.FilePath);
+                doc.AddFont(font);
+                used[font.FamilyName] = Path.GetFileName(font.FilePath);
             }
-
-            if (row % 2 == 0)
-            {
-                doc.SetFillColor(244, 247, 252);
-                doc.Rect(12, y - 1, 186, 11, DrawStyle.Fill);
-            }
-
-            doc.SetFont("Helvetica", FontStyle.Bold, 9);
-            doc.SetTextColor(24, 45, 84);
-            doc.SetXY(16, y + 1);
-            doc.Cell(34, 4, line.Language);
-            doc.SetFont("Helvetica", FontStyle.None, 7);
-            doc.SetTextColor(130, 130, 140);
-            doc.SetXY(16, y + 5);
-            doc.Cell(40, 3.5, $"{line.Script} · {Path.GetFileName(entry.FilePath)}");
-
-            doc.SetFont(entry.FamilyName, FontStyle.None, 17);
-            doc.SetTextColor(30, 30, 36);
-            doc.SetTextDirection(line.RightToLeft ? TextDirection.RightToLeft : TextDirection.LeftToRight);
-            doc.SetXY(60, y);
-            doc.Cell(132, 9, line.Text);   // right-to-left lines align to the right edge of the cell
-            doc.SetTextDirection(TextDirection.LeftToRight);
-
+            DrawLine(doc, line, font, y, row);
             y += 11;
             row++;
         }
@@ -135,7 +141,7 @@ public static class MultilingualExample
         var outputPath = Path.Combine(AppContext.BaseDirectory, "multilingual.pdf");
         doc.Save(outputPath);
 
-        Console.WriteLine($"  {row} of {Lines.Length} lines drawn, with {used.Count} fonts:");
+        Console.WriteLine($"  {shown.Count} of {Lines.Length} lines drawn in {scripts} scripts, on {doc.Pages.Count} pages, with {used.Count} fonts:");
         foreach (var (family, file) in used)
             Console.WriteLine($"    {family} ({file})");
         if (skipped.Count > 0)
@@ -145,13 +151,54 @@ public static class MultilingualExample
         Console.WriteLine($"  Saved to: {outputPath}");
     }
 
+    // A coloured band across the top of a new page, with a title and one line under it.
+    private static void Band(PdfDocument doc, string title, string subtitle)
+    {
+        doc.AddPage();
+        doc.LinearGradient(0, 0, 210, 34, [new GradientStop(0, 24, 45, 84), new GradientStop(1, 41, 128, 185)], angleDegrees: 0);
+        doc.SetFont("Helvetica", FontStyle.Bold, 26);
+        doc.SetTextColor(255, 255, 255);
+        doc.SetXY(16, 9);
+        doc.Cell(0, 10, title);
+        doc.SetFont("Helvetica", FontStyle.None, 10);
+        doc.SetTextColor(210, 225, 245);
+        doc.SetXY(16, 21);
+        doc.Cell(0, 5, subtitle);
+    }
+
+    // One row: the language and script on the left, the greeting in its own font on the right.
+    private static void DrawLine(PdfDocument doc, Line line, FontRegistryEntry font, double y, int row)
+    {
+        if (row % 2 == 0)
+        {
+            doc.SetFillColor(244, 247, 252);
+            doc.Rect(12, y - 1, 186, 11, DrawStyle.Fill);
+        }
+
+        doc.SetFont("Helvetica", FontStyle.Bold, 9);
+        doc.SetTextColor(24, 45, 84);
+        doc.SetXY(16, y + 1);
+        doc.Cell(34, 4, line.Language);
+        doc.SetFont("Helvetica", FontStyle.None, 7);
+        doc.SetTextColor(130, 130, 140);
+        doc.SetXY(16, y + 5);
+        doc.Cell(40, 3.5, $"{line.Script} · {Path.GetFileName(font.FilePath)}");
+
+        doc.SetFont(font.FamilyName, FontStyle.None, 17);
+        doc.SetTextColor(30, 30, 36);
+        doc.SetTextDirection(line.RightToLeft ? TextDirection.RightToLeft : TextDirection.LeftToRight);
+        doc.SetXY(60, y);
+        doc.Cell(132, 9, line.Text);   // right-to-left lines align to the right edge of the cell
+        doc.SetTextDirection(TextDirection.LeftToRight);
+    }
+
     // The first candidate family that is installed, may be embedded and has a glyph for every character of the
     // line. A scratch document draws the line; FontWarnings lists any character the font could not write.
-    private static FontRegistryEntry? FindFont(Dictionary<string, FontRegistryEntry> regular, Line line)
+    private static FontRegistryEntry? FindFont(FontRegistry fonts, Line line)
     {
         foreach (string family in line.Fonts)
         {
-            if (!regular.TryGetValue(family, out var entry))
+            if (!fonts.TryLookup(family, FontStyle.None, out var entry) || entry is null)
                 continue;
             try
             {
@@ -173,26 +220,17 @@ public static class MultilingualExample
         return null;
     }
 
-    // The regular face of each installed family. The scanner reports only bold and italic, so a family's light,
-    // semibold and black faces are all listed as plain (FontStyle.None) too; of those, the face with the shortest
-    // file name is nearly always the regular one (segoeui.ttf rather than seguisb.ttf or segoeuil.ttf).
-    private static Dictionary<string, FontRegistryEntry> RegularFaces()
+    // Every font installed on this machine. The registry picks a family's regular face by its weight, so "Segoe UI"
+    // is segoeui.ttf rather than its Semibold or Light face, and finds a family by its English or its local name.
+    private static FontRegistry InstalledFonts()
     {
+        var registry = new FontRegistry();
         var scanner = new SystemFontScanner();
-        return SystemFontScanner.GetSystemFontDirectories()
-            .Where(Directory.Exists)
-            .SelectMany(dir => scanner.ScanDirectory(dir, FontSource.System))
-            .Where(e => e.Style == FontStyle.None)
-            .GroupBy(e => e.FamilyName, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.OrderBy(e => Path.GetFileName(e.FilePath).Length)
-                    .ThenBy(e => IsNamedRegular(e) ? 0 : 1).ThenBy(e => e.FaceIndex).First(),
-                StringComparer.OrdinalIgnoreCase);
-    }
-
-    // YuGothR.ttc, Arial-Regular.ttf: names that say "regular" win a tie with YuGothL.ttc or YuGothM.ttc.
-    private static bool IsNamedRegular(FontRegistryEntry entry)
-    {
-        string stem = Path.GetFileNameWithoutExtension(entry.FilePath);
-        return stem.EndsWith("Regular", StringComparison.OrdinalIgnoreCase) || stem.EndsWith('R');
+        foreach (string dir in SystemFontScanner.GetSystemFontDirectories().Where(Directory.Exists))
+        {
+            foreach (var entry in scanner.ScanDirectory(dir, FontSource.System))
+                registry.Register(entry);
+        }
+        return registry;
     }
 }
