@@ -49,7 +49,7 @@ if (args.Length == 0)
 {
     Console.WriteLine("Usage: dotnet run --project examples -- <name> | all\n");
     foreach (var (name, example) in examples)
-        Console.WriteLine($"  {name,-16} {example.About}{(example.NeedsBrowser ? " (downloads Chromium on first run)" : "")}");
+        Console.WriteLine($"  {name,-18} {example.About}{(example.NeedsBrowser ? " (downloads Chromium on first run)" : "")}");
     return 0;
 }
 
