@@ -11,8 +11,8 @@ namespace TrinePDF.Examples;
 /// the sample turns each diagram code block into an image link to a Kroki server, which draws the diagram
 /// as a PNG; the lightweight converter fetches and embeds the images. The source stays under each diagram.
 /// Needs network access to the Kroki server (https://kroki.io by default, or your own: set KROKI_URL).
-/// The converter fetches remote images only from public addresses, so for a Kroki server on your own
-/// network (localhost, 10.x, 192.168.x) the sample downloads each picture itself and embeds it as a data: URL.
+/// The converter fetches remote images only from public addresses unless the application trusts a host,
+/// so for a Kroki server on your own network (localhost, 10.x, 192.168.x) the sample trusts that server.
 /// </summary>
 public static partial class MarkdownDiagramsExample
 {
@@ -40,19 +40,22 @@ public static partial class MarkdownDiagramsExample
         string krokiUrl = (ownServer ?? DefaultKrokiUrl).TrimEnd('/');
         Console.WriteLine($"  Kroki server: {krokiUrl}");
 
-        // With the public server the converter fetches the pictures (remote images are off by default, so
-        // they are switched on below). It refuses private and local addresses, a guard against documents
-        // that point at internal services, so pictures from your own server are downloaded here instead:
-        // the application trusts its own Kroki, and data: URLs are always embedded.
-        bool embedHere = ownServer is not null;
-        string markdown = WithDiagramImages(Document.Replace("{KROKI}", DefaultKrokiUrl), krokiUrl, embedHere, out int diagrams);
-        Console.WriteLine($"  Diagram blocks turned into images: {diagrams}{(embedHere ? ", downloaded by the sample" : "")}");
+        string markdown = WithDiagramImages(Document.Replace("{KROKI}", DefaultKrokiUrl), krokiUrl, out int diagrams);
+        Console.WriteLine($"  Diagram blocks turned into images: {diagrams}");
 
+        // Remote images are off by default, so they are switched on here. The converter refuses private
+        // and local addresses, a guard against documents that point at internal services; your own Kroki
+        // server is trusted by name and port, so only that one service on your network is reachable.
         var options = MarkdownConversionOptions.Default
-            .WithRemoteImageFetching(enabled: !embedHere, timeoutSeconds: 30, maxBytes: 5 * 1024 * 1024)
+            .WithRemoteImageFetching(enabled: true, timeoutSeconds: 30, maxBytes: 5 * 1024 * 1024)
             .WithMargins(18, 18, 18, 18)
             .WithBodyFont("Helvetica", 10.5)
             .WithMetadata("Spokes City Bikes: text diagrams", "Spokes City Bikes");
+        if (ownServer is not null)
+        {
+            var server = new Uri(krokiUrl);
+            options = options.WithTrustedImageHosts($"{server.Host}:{server.Port}");
+        }
 
         var path = Path.Combine(AppContext.BaseDirectory, "markdown_diagrams.pdf");
         var result = MarkdownToPdf.Convert(markdown, path, options);
@@ -69,11 +72,9 @@ public static partial class MarkdownDiagramsExample
     /// <summary>
     /// Puts an image of each diagram code block in front of the block. A block such as
     /// <c>```plantuml</c> becomes <c>![alt](https://kroki.io/plantuml/png/…)</c> followed by the original block.
-    /// With <paramref name="embedHere"/> the picture is downloaded now and put in the link as a data: URL.
     /// </summary>
-    private static string WithDiagramImages(string markdown, string krokiUrl, bool embedHere, out int count)
+    private static string WithDiagramImages(string markdown, string krokiUrl, out int count)
     {
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         int found = 0;
         string result = DiagramFence().Replace(markdown, match =>
         {
@@ -83,18 +84,6 @@ public static partial class MarkdownDiagramsExample
 
             string source = match.Groups["body"].Value;
             string url = $"{krokiUrl}/{type}/png/{Encode(source)}";
-            if (embedHere)
-            {
-                try
-                {
-                    url = "data:image/png;base64," + Convert.ToBase64String(http.GetByteArrayAsync(url).GetAwaiter().GetResult());
-                }
-                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
-                {
-                    Console.WriteLine($"  Warning: {language} diagram not drawn: {ex.Message}");
-                    return match.Value;               // keep the source; there is no picture to show
-                }
-            }
             found++;
             return $"![{language} diagram]({url})\n\n{match.Value}";
         });
@@ -137,8 +126,8 @@ public static partial class MarkdownDiagramsExample
         > **Your own server.** The public server at {KROKI} is fine for samples, but the diagram source
         > travels in the URL. For private documents run Kroki yourself (it ships as a Docker image) and
         > set the `KROKI_URL` environment variable before running the sample. The converter fetches
-        > remote images only from public addresses, so for a server on your own network the sample
-        > downloads each picture itself and embeds it in the Markdown as a `data:` URL.
+        > remote images only from public addresses unless the application trusts a host, so the sample
+        > passes your server's name and port to `WithTrustedImageHosts`.
 
         ## PlantUML: sequence diagram
 

@@ -100,7 +100,8 @@ Some examples need network access:
 - `markdown-diagrams` sends each diagram's source to a [Kroki](https://kroki.io) server, which returns the picture.
   The public server is the default; the source travels in the URL, so for private documents run Kroki yourself
   (it ships as a Docker image) and set `KROKI_URL`, for example `KROKI_URL=http://localhost:8000`. Without a
-  connection the diagrams are left out and the example prints a warning for each.
+  connection each diagram shows as a placeholder and the example prints a warning for each. A server on your own
+  network is trusted by name and port with `WithTrustedImageHosts`; other private addresses stay refused.
 
 `TrinePDF.Html` and `TrinePDF.Markdown` need the HTML and Markdown add-on for output without the unlicensed notice.
 
