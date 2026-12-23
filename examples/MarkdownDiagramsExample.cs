@@ -76,6 +76,8 @@ public static partial class MarkdownDiagramsExample
     private static string WithDiagramImages(string markdown, string krokiUrl, out int count)
     {
         int found = 0;
+        // Git for Windows checks this file out with CRLF line endings, and a raw string literal keeps them.
+        markdown = markdown.ReplaceLineEndings("\n");
         string result = DiagramFence().Replace(markdown, match =>
         {
             string language = match.Groups["lang"].Value;

@@ -3,3 +3,5 @@ obj/
 *.pdf
 .vs/
 *.user
+# Files written by the command-line walkthrough
+cli/out/

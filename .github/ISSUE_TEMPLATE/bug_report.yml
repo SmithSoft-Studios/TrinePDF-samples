@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: TrinePDF version
-      description: The version of each package you use (TrinePDF, TrinePDF.Html, TrinePDF.Html.Inline, TrinePDF.Markdown).
+      description: The version of each package you use (TrinePDF, TrinePDF.Html, TrinePDF.Html.Inline, TrinePDF.Markdown), or of the command-line tool (`trinepdf --version`).
       placeholder: TrinePDF 1.0.0, TrinePDF.Html.Inline 1.0.0
     validations:
       required: true
@@ -40,6 +40,7 @@ body:
       label: Where it happens
       options:
         - In my own code
+        - With the trinepdf command-line tool
         - In a sample from this repository
     validations:
       required: true
@@ -53,8 +54,8 @@ body:
   - type: textarea
     id: code
     attributes:
-      label: The smallest code that shows it
-      description: Code we can paste and run. Use made-up data.
+      label: The smallest code or command that shows it
+      description: Code we can paste and run, or the trinepdf command line with its output. Use made-up data.
       render: csharp
     validations:
       required: true

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://trinepdf.smithsoft.co.za/schemas/composition-1.json",
+  "sections": [
+    {
+      "name": "cover",
+      "html": "cover.html",
+      "bookmark": "Statement",
+      "countInDocumentNumbering": false,
+      "page": { "size": "A4", "orientation": "portrait", "margins": "20mm" }
+    },
+    {
+      "name": "transactions",
+      "html": "transactions.html",
+      "bookmark": "Transactions",
+      "page": {
+        "size": "A4",
+        "orientation": "landscape",
+        "margins": { "top": "12mm", "bottom": "12mm", "left": "10mm", "right": "10mm" }
+      }
+    },
+    {
+      "name": "notes",
+      "markdown": "notes.md",
+      "bookmark": "Notes",
+      "page": { "size": "Letter" }
+    },
+    {
+      "name": "terms",
+      "pdf": "terms.pdf",
+      "bookmark": "Terms",
+      "pages": "1"
+    }
+  ],
+  "output": {
+    "title": "Monthly statement",
+    "author": "TrinePDF samples",
+    "documentFurniture": {
+      "footerHeight": "12mm",
+      "rules": [
+        { "pages": "all", "footer": "footer.html" },
+        {
+          "pages": "odd",
+          "sections": ["transactions"],
+          "numbering": "section",
+          "header": "<div style='font-size:9px;text-align:right;width:100%'>Transactions (continued)</div>"
+        }
+      ]
+    },
+    "security": {
+      "algorithm": "AES-256",
+      "permissions": ["print", "copyForAccessibility"],
+      "ownerPasswordFrom": "statement-owner"
+    }
+  },
+  "maxConcurrency": 2
+}
