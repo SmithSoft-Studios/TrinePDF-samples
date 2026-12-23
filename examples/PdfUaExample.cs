@@ -69,7 +69,9 @@ public static class PdfUaExample
             }
         }
 
+        var outputPath = Path.Combine(AppContext.BaseDirectory, "pdfua_example.pdf");
+        doc.Save(outputPath);
         Console.WriteLine($"  Generated {doc.Pages.Count} page(s)");
-        Console.WriteLine("  Done.");
+        Console.WriteLine($"  Saved to: {outputPath}");
     }
 }
