@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Licence key and full documentation
+  - name: Ask the community, share an idea or show what you built
+    url: https://github.com/SmithSoft-Studios/TrinePDF-samples/discussions
+    about: Open-ended questions and conversation, in GitHub Discussions.
+  - name: Licence key, full documentation and API reference
     url: https://licensehub.smithsoft.co.za/register
-    about: Register at LicenseHub for your key and the full documentation.
+    about: Register at LicenseHub for your key, the user guide and the API reference. The answer may already be there.
   - name: Questions about your licence, key, trial or invoice
     url: https://licensehub.smithsoft.co.za/
     about: Sign in to LicenseHub and use Support. Please don't post licence details in a public issue.

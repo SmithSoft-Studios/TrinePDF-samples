@@ -12,4 +12,9 @@
     <PackageReference Include="TrinePDF.Html" Version="$(TrinePdfVersion)" />
   </ItemGroup>
 
+  <!-- Input files for the composition examples (HTML sections, Markdown notes and a JSON definition). -->
+  <ItemGroup>
+    <None Include="Composition\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

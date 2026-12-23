@@ -1,0 +1,57 @@
+name: samples
+
+# Builds every project and runs the samples against the TrinePDF packages on nuget.org: on each pull request, on main,
+# and weekly, so that a new package release that breaks an example is noticed. Until the packages are published, the
+# job says so and stops without failing.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 4 * * 2' # Tuesdays 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  samples:
+    name: Build and run the samples
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+    steps:
+      - name: Are the packages on nuget.org?
+        id: published
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://api.nuget.org/v3-flatcontainer/trinepdf/index.json)
+          if [ "$code" = 200 ]; then echo "yes=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::TrinePDF is not on nuget.org yet (HTTP $code); nothing to build."; echo "yes=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v7
+        if: steps.published.outputs.yes == 'true'
+      - uses: actions/setup-dotnet@v6
+        if: steps.published.outputs.yes == 'true'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build
+        if: steps.published.outputs.yes == 'true'
+        run: |
+          for project in examples quickstarts/*/; do dotnet build "$project" -c Release; done
+      - name: Quickstarts
+        if: steps.published.outputs.yes == 'true'
+        run: |
+          for q in Core HtmlInline Markdown; do dotnet run --project "quickstarts/Quickstart.$q" -c Release --no-build; done
+      - name: Examples that need no browser
+        if: steps.published.outputs.yes == 'true'
+        run: dotnet run --project examples -c Release --no-build -- all
+      - name: Command-line walkthrough
+        if: steps.published.outputs.yes == 'true'
+        run: |
+          dotnet tool install --global TrinePDF.Cli --prerelease
+          bash cli/walkthrough.sh
