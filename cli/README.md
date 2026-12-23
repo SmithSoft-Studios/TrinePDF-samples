@@ -35,7 +35,7 @@ It writes everything to `cli/out`:
 |---|---|---|
 | Create | `schema --example`, `compose`, `convert`, `barcode` | An invoice from a JSON definition, a PDF from [notes.md](notes.md), a QR code |
 | Combine and mark | `merge`, `number-pages`, `watermark` | One pack with page numbers and a DRAFT watermark |
-| Look inside | `inspect` (also as JSON), `text`, `tables`, `find` | The details of the pack, its text, its table as CSV |
+| Look inside | `inspect` (also as JSON), `text --order rows`, `tables`, `find` | The details of the pack, its text read line by line, its table as CSV |
 | Pages | `split`, `extract`, `render` | One file per page, the first page alone, a PNG of it |
 | Smaller and safer | `optimize`, `protect`, `unprotect` | A smaller copy, a password-protected copy, and that copy opened again |
 | Compare | `compare` | What the watermark changed |

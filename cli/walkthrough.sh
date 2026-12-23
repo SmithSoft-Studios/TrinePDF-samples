@@ -27,7 +27,8 @@ step "Look inside: details, text, tables, words"
 "${tp[@]}" inspect draft.pdf
 pages=$("${tp[@]}" inspect draft.pdf --json | sed -n 's/.*"pageCount": *\([0-9]*\).*/\1/p' | head -n 1)
 echo "The pack has $pages pages (read from the JSON output)."
-"${tp[@]}" text notes.pdf --pages 1
+# --order rows reads a table line by line; the default reads column by column, as for a newspaper page.
+"${tp[@]}" text notes.pdf --pages 1 --order rows
 "${tp[@]}" tables notes.pdf --output-dir tables
 if "${tp[@]}" find draft.pdf "February"; then echo "Found it."; else echo "Not found (exit code 1)."; fi
 

@@ -32,7 +32,8 @@ try {
     Invoke-Tp inspect draft.pdf
     $run = Invoke-Tp inspect draft.pdf --json | ConvertFrom-Json
     "The pack has $($run.result.pageCount) pages (read from the JSON output)."
-    Invoke-Tp text notes.pdf --pages 1
+    # --order rows reads a table line by line; the default reads column by column, as for a newspaper page.
+    Invoke-Tp text notes.pdf --pages 1 --order rows
     Invoke-Tp tables notes.pdf --output-dir tables
     & $tool[0] @($tool | Select-Object -Skip 1) find draft.pdf 'February'
     if ($LASTEXITCODE -eq 0) { 'Found it.' } else { 'Not found (exit code 1).' }
